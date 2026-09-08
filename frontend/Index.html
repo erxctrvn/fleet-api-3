@@ -125,6 +125,45 @@
             background: var(--accent-soft);
             border-color: var(--accent);
         }
+        .add-car {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-car h2 {
+            font-size: 1rem;
+            margin: 0 0 1rem 0;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .field label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .field input {
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 0.5rem 0.6rem;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+        }
+
+        .add-car button[type="submit"] {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            margin-top: 0.25rem;
     </style>
 </head>
 <body>
@@ -133,7 +172,32 @@
         <h1>Fleet Dashboard</h1>
         <p class="subtitle">Cars currently tracked by fleet-api-3</p>
     </header>
-
+    <section class="add-car">
+        <h2>Add a car</h2>
+        <form id="add-car-form">
+            <div class="field">
+                <label for="make">Make</label>
+                <input type="text" id="make" required>
+            </div>
+            <div class="field">
+                <label for="model">Model</label>
+                <input type="text" id="model" required>
+            </div>
+            <div class="field">
+                <label for="yearMade">Year Made</label>
+                <input type="number" id="yearMade" min="1886" required>
+            </div>
+            <div class="field">
+                <label for="fuelLevel">Fuel Level</label>
+                <input type="number" id="fuelLevel" min="0" max="100" step="0.1" required>
+            </div>
+            <div class="field">
+                <label for="numSeats">Number of Seats</label>
+                <input type="number" id="numSeats" min="1" required>
+            </div>
+            <button type="submit">Add Car</button>
+        </form>
+    </section>
     <button id="refresh-btn">Refresh</button>
     <p id="status" class="status"></p>
 
