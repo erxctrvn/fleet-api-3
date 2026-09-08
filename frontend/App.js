@@ -103,8 +103,9 @@ addCarForm.addEventListener("submit", async (event) => {
             throw new Error(`Server responded with status ${response.status}`);
         }
         statusEl.textContent = "Car added successfully";
-        statusEl.classList.add("error");
+        statusEl.classList.remove("error");
         loadCars();
+        addCarForm.reset();
 
     } catch(error) {
         statusEl.textContent = `Failed to submit cars ${error.message}`;
