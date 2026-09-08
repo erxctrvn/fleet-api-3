@@ -80,6 +80,46 @@ function renderCars(cars) {
         carListEl.appendChild(card);
     });
 }
+//referencing the 5 inputs created
+const addCarForm = document.getElementById("add-car-form");
+addCarForm.addEventListener("submit", async (event) => {
+    event.preventDefault(); //stops form from reloading page automatically
+    const inputValues = {
+        make: addMake.value,
+        model: addModel.value,
+        yearMade: Number(addYear.value),
+        fuelLevel: Number(addFuelLevel.value),
+        numSeats: Number(addNumSeats.value)
+    };
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json" //parse in json
+            },
+            body: JSON.stringify(inputValues)
+        });
+        if (!response.ok) {
+            throw new Error(`Server responded with status ${response.status}`);
+        }
+        statusEl.textContent = "Car added successfully";
+        statusEl.classList.add("error");
+        loadCars();
+
+    } catch(error) {
+        statusEl.textContent = `Failed to submit cars ${error.message}`;
+        statusEl.classList.add("error");
+        console.error(error);
+    }
+})
+
+
+
+const addMake = document.getElementById("make");
+const addModel = document.getElementById("model");
+const addYear = document.getElementById("yearMade");
+const addFuelLevel = document.getElementById("fuelLevel");
+const addNumSeats = document.getElementById("numSeats");
 
 // Wire up the refresh button to re-run loadCars() when clicked.
 refreshBtn.addEventListener("click", loadCars);
