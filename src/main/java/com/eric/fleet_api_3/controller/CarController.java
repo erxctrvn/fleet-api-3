@@ -10,6 +10,7 @@ import java.util.List;
 //No methods/rules/logic can be triggered unless there is a request.
 //Anything else like scheduled tasks, CSV importer, etc.
 @RestController
+@CrossOrigin(origins = "http://localhost:63342/")
 public class CarController {
     //Repository field via constructor parameter
     //Once constructor assigns carRepository final means
